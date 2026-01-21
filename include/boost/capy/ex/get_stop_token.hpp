@@ -50,7 +50,7 @@ struct get_stop_token_tag {};
 
     @par Behavior
     @li If no stop token was propagated, returns a default-constructed
-        `std::stop_token` (where `stop_possible()` returns `false`).
+        `capy::stop_token` (where `stop_possible()` returns `false`).
     @li The returned token remains valid for the coroutine's lifetime.
     @li This operation never suspends; `await_ready()` always returns `true`.
 

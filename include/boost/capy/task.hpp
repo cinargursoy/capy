@@ -230,7 +230,7 @@ struct [[nodiscard]] BOOST_CAPY_CORO_AWAIT_ELIDABLE
 
     // IoAwaitable: receive caller's executor and stop_token for completion dispatch
     template<typename Ex>
-    any_coro await_suspend(any_coro continuation, Ex const& caller_ex, std::stop_token token)
+    any_coro await_suspend(any_coro continuation, Ex const& caller_ex, capy::stop_token token)
     {
         h_.promise().caller_ex_ = caller_ex;
         h_.promise().continuation_ = continuation;

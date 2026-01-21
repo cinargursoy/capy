@@ -13,9 +13,9 @@
 #include <boost/capy/detail/config.hpp>
 #include <boost/capy/ex/any_coro.hpp>
 #include <boost/capy/ex/get_stop_token.hpp>
+#include <boost/capy/ex/stop_token.hpp>
 
 #include <coroutine>
-#include <stop_token>
 #include <type_traits>
 
 namespace boost {
@@ -25,7 +25,7 @@ namespace capy {
 
     Inherit from this class to enable two capabilities in your coroutine:
 
-    1. **Stop token storage** — The mixin stores the `std::stop_token`
+    1. **Stop token storage** — The mixin stores the `capy::stop_token`
        that was passed when your coroutine was awaited.
 
     2. **Stop token access** — Coroutine code can retrieve the token via
@@ -97,7 +97,7 @@ namespace capy {
 
         // Stoppable await_suspend receives and stores the token
         template<class Ex>
-        any_coro await_suspend(any_coro cont, Ex const& ex, std::stop_token token)
+        any_coro await_suspend(any_coro cont, Ex const& ex, capy::stop_token token)
         {
             h_.promise().set_stop_token(token);  // Store via mixin API
             // ... rest of suspend logic ...
@@ -117,7 +117,7 @@ namespace capy {
 template<typename Derived>
 class stop_token_support
 {
-    std::stop_token stop_token_;
+    capy::stop_token stop_token_;
 
 public:
     /** Store a stop token for later retrieval.
@@ -127,7 +127,7 @@ public:
 
         @param token The stop token to store.
     */
-    void set_stop_token(std::stop_token token) noexcept
+    void set_stop_token(capy::stop_token token) noexcept
     {
         stop_token_ = token;
     }
@@ -136,7 +136,7 @@ public:
 
         @return The stop token, or a default-constructed token if none was set.
     */
-    std::stop_token const& stop_token() const noexcept
+    capy::stop_token const& stop_token() const noexcept
     {
         return stop_token_;
     }
@@ -174,7 +174,7 @@ public:
         {
             struct awaiter
             {
-                std::stop_token token_;
+                capy::stop_token token_;
 
                 bool await_ready() const noexcept
                 {
@@ -185,7 +185,7 @@ public:
                 {
                 }
 
-                std::stop_token await_resume() const noexcept
+                capy::stop_token await_resume() const noexcept
                 {
                     return token_;
                 }

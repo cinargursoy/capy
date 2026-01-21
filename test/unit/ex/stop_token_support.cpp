@@ -111,7 +111,7 @@ struct stop_token_support_test
     void
     testSetAndGetStopToken()
     {
-        std::stop_source source;
+        capy::stop_source source;
         auto token = source.get_token();
 
         auto coro = []() -> test_coro { co_return; }();
@@ -140,7 +140,7 @@ struct stop_token_support_test
     {
         auto coro = []() -> test_coro { co_return; }();
 
-        std::stop_source source;
+        capy::stop_source source;
         coro.h_.promise().set_stop_token(source.get_token());
 
         auto awaiter = coro.h_.promise().await_transform(get_stop_token());

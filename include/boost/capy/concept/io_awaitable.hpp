@@ -11,9 +11,9 @@
 #define BOOST_CAPY_CONCEPT_IO_AWAITABLE_HPP
 
 #include <boost/capy/detail/config.hpp>
+#include <boost/capy/ex/stop_token.hpp>
 
 #include <coroutine>
-#include <stop_token>
 
 namespace boost {
 namespace capy {
@@ -31,7 +31,7 @@ namespace capy {
 
     @par Requirements
     @li `A` must provide `await_suspend(std::coroutine_handle<P> h, Ex const& ex,
-        std::stop_token token)`
+        capy::stop_token token)`
     @li The awaitable must use the executor `ex` to resume the caller
     @li The awaitable should use the stop_token to support cancellation
 
@@ -41,7 +41,7 @@ namespace capy {
     {
         template<typename Executor>
         auto await_suspend(std::coroutine_handle<> h, Executor const& ex,
-            std::stop_token token)
+            capy::stop_token token)
         {
             start_async([h, &ex, token] {
                 if (token.stop_requested()) {
@@ -57,7 +57,7 @@ namespace capy {
 */
 template<typename A, typename Ex, typename P = void>
 concept IoAwaitable =
-    requires(A a, std::coroutine_handle<P> h, Ex const& ex, std::stop_token token) {
+    requires(A a, std::coroutine_handle<P> h, Ex const& ex, capy::stop_token token) {
         a.await_suspend(h, ex, token);
     };
 
